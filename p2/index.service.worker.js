@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1796259516|5668617';
+const CACHE_VERSION = '1796261070|5527042';
 /** @type {string} */
 const CACHE_PREFIX = 'Truco-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
