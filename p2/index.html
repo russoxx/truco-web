@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+		<title>Truco</title>
+		<style>
+html, body, #canvas {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+body {
+	color: white;
+	background-color: black;
+	overflow: hidden;
+	touch-action: none;
+}
+
+#canvas {
+	display: block;
+}
+
+#canvas:focus {
+	outline: none;
+}
+
+#status, #status-splash, #status-progress {
+	position: absolute;
+	left: 0;
+	right: 0;
+}
+
+#status, #status-splash {
+	top: 0;
+	bottom: 0;
+}
+
+#status {
+	background-color: #14402e;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	visibility: hidden;
+}
+
+#status-splash {
+	max-height: 100%;
+	max-width: 100%;
+	margin: auto;
+}
+
+#status-splash.show-image--false {
+	display: none;
+}
+
+#status-splash.fullsize--true {
+	height: 100%;
+	width: 100%;
+	object-fit: contain;
+}
+
+#status-splash.use-filter--false {
+	image-rendering: pixelated;
+}
+
+#status-progress, #status-notice {
+	display: none;
+}
+
+#status-progress {
+	bottom: 10%;
+	width: 50%;
+	margin: 0 auto;
+}
+
+#status-notice {
+	background-color: #5b3943;
+	border-radius: 0.5rem;
+	border: 1px solid #9b3943;
+	color: #e0e0e0;
+	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
+	line-height: 1.3;
+	margin: 0 2rem;
+	overflow: hidden;
+	padding: 1rem;
+	text-align: center;
+	z-index: 1;
+}
+#android-app {
+	display: none; position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 100; background: #14402e; color: #f3e6c4;
+	flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; box-sizing: border-box;
+	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
+}
+#android-app h1 { font-size: 26px; margin: 0 0 12px; color: #e8a33d; }
+#android-app p { font-size: 17px; margin: 0 0 24px; max-width: 360px; line-height: 1.35; }
+#android-app a {
+	display: inline-block; min-height: 48px; line-height: 48px; padding: 0 28px; border-radius: 14px; background: #e8a33d;
+	color: #2a1a0e; font-weight: bold; font-size: 18px; text-decoration: none;
+}
+#tx-backdrop {
+	position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 50; display: none;
+	background: rgba(0, 0, 0, 0.5); touch-action: none;
+}
+#tx-overlay {
+	position: absolute; left: 0; right: 0; top: 0;
+	padding: calc(env(safe-area-inset-top, 0px) + 12px) calc(env(safe-area-inset-right, 0px) + 12px) 12px calc(env(safe-area-inset-left, 0px) + 12px);
+	background: rgba(10, 28, 20, 0.97); border-bottom: 3px solid #e8a33d; touch-action: auto;
+	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif; box-sizing: border-box;
+}
+#tx-wrap { position: relative; }
+#tx-hint {
+	display: none; position: absolute; left: 0; right: 0; top: 0; bottom: 0; align-items: center; padding: 0 17px;
+	color: #e8a33d; font-size: 20px; font-weight: bold; pointer-events: none; border-radius: 12px; background: rgba(58, 38, 22, 0.92);
+}
+#tx-overlay.needtap #tx-hint { display: flex; }
+#tx-overlay.needtap #tx-input { animation: txpulse 0.9s ease-in-out infinite; }
+@keyframes txpulse { 0%, 100% { border-color: #e8a33d; box-shadow: 0 0 0 0 rgba(232,163,61,0.7); } 50% { border-color: #fff1c9; box-shadow: 0 0 0 6px rgba(232,163,61,0.25); } }
+#tx-overlay label { display: block; color: #f3e6c4; font-size: 14px; margin: 0 0 6px; opacity: 0.85; }
+#tx-input {
+	width: 100%; box-sizing: border-box; font-size: 20px; padding: 12px 14px; border-radius: 12px;
+	border: 3px solid #e8a33d; background: #3a2616; color: #f3e6c4; outline: none; -webkit-appearance: none;
+}
+#tx-btns { display: flex; gap: 10px; margin-top: 10px; }
+#tx-btns button {
+	flex: 1; font-size: 18px; padding: 12px; border-radius: 12px; border: 2px solid #f3e6c4;
+	background: transparent; color: #f3e6c4; font-weight: bold;
+}
+#tx-btns #tx-ok { background: #e8a33d; border-color: #e8a33d; color: #2a1a0e; }
+		</style>
+		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+<link rel="manifest" href="index.manifest.json">
+
+	</head>
+	<body>
+		<canvas id="canvas">
+			Your browser does not support the canvas tag.
+		</canvas>
+
+		<div id="tx-backdrop">
+			<div id="tx-overlay">
+				<label id="tx-label" for="tx-input"></label>
+				<div id="tx-wrap">
+					<input id="tx-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
+					<div id="tx-hint">Tocá para escribir</div>
+				</div>
+				<div id="tx-btns"><button id="tx-cancel" type="button">Cancelar</button><button id="tx-ok" type="button">Listo</button></div>
+			</div>
+		</div>
+
+		<noscript>
+			Your browser does not support JavaScript.
+		</noscript>
+
+		<div id="status">
+			<img id="status-splash" class="show-image--true fullsize--false use-filter--true" src="index.png" alt="">
+			<progress id="status-progress"></progress>
+			<div id="status-notice"></div>
+		</div>
+
+		<div id="android-app">
+			<h1>Truco</h1>
+			<p>El Truco en Android se juega con la app.</p>
+			<a id="android-app-btn" href="https://play.google.com/store/apps/details?id=com.russoxx.truco">Abrir en Google Play</a>
+		</div>
+
+		<script>
+// TRUCO: tools/build_web.sh reemplaza el valor segun NetConfig.WEB_ANDROID_A_PLAY (no editar a mano el index.html generado).
+// Corre ANTES de cargar el motor: en un navegador Android con el flag en true no se baja el wasm (17 MB).
+window.TRUCO_ANDROID_A_PLAY = false;
+window.TRUCO_ANDROID_REDIRECT = window.TRUCO_ANDROID_A_PLAY === true && /Android/i.test(navigator.userAgent || '');
+if (window.TRUCO_ANDROID_REDIRECT) {
+	document.getElementById('android-app').style.display = 'flex';
+	document.getElementById('status').style.display = 'none';
+	document.getElementById('canvas').style.display = 'none';
+}
+		</script>
+		<script src="index.js"></script>
+		<script>
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":12592268,"index.wasm":37686550},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
+const GODOT_THREADS_ENABLED = false;
+const engine = window.TRUCO_ANDROID_REDIRECT ? null : new Engine(GODOT_CONFIG);
+
+(function () {
+	if (window.TRUCO_ANDROID_REDIRECT) {
+		return;
+	}
+	const statusOverlay = document.getElementById('status');
+	const statusProgress = document.getElementById('status-progress');
+	const statusNotice = document.getElementById('status-notice');
+
+	let initializing = true;
+	let statusMode = '';
+
+	function setStatusMode(mode) {
+		if (statusMode === mode || !initializing) {
+			return;
+		}
+		if (mode === 'hidden') {
+			statusOverlay.remove();
+			initializing = false;
+			return;
+		}
+		statusOverlay.style.visibility = 'visible';
+		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
+		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
+		statusMode = mode;
+	}
+
+	function setStatusNotice(text) {
+		while (statusNotice.lastChild) {
+			statusNotice.removeChild(statusNotice.lastChild);
+		}
+		const lines = text.split('\n');
+		lines.forEach((line) => {
+			statusNotice.appendChild(document.createTextNode(line));
+			statusNotice.appendChild(document.createElement('br'));
+		});
+	}
+
+	function displayFailureNotice(err) {
+		console.error(err);
+		if (err instanceof Error) {
+			setStatusNotice(err.message);
+		} else if (typeof err === 'string') {
+			setStatusNotice(err);
+		} else {
+			setStatusNotice('An unknown error occurred.');
+		}
+		setStatusMode('notice');
+		initializing = false;
+	}
+
+	// TRUCO: la Mesa de la LAN sirve por http://<IP privada> (contexto NO seguro). Sin hilos el motor no
+	// necesita nada exclusivo de contexto seguro (SharedArrayBuffer si, pero no lo usamos), asi que se
+	// descarta SOLO ese faltante; el resto (WebGL2, WebAssembly...) sigue abortando. tools/build_web.sh
+	// parchea index.js para que audio/portapapeles degraden sin romper.
+	const missing = Engine.getMissingFeatures({
+		threads: GODOT_THREADS_ENABLED,
+	}).filter((m) => GODOT_THREADS_ENABLED || m.indexOf('Secure Context') !== 0);
+
+	if (missing.length !== 0) {
+		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
+			let serviceWorkerRegistrationPromise;
+			try {
+				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
+			} catch (err) {
+				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
+			}
+			// There's a chance that installing the service worker would fix the issue
+			Promise.race([
+				serviceWorkerRegistrationPromise.then((registration) => {
+					if (registration != null) {
+						return Promise.reject(new Error('Service worker already exists.'));
+					}
+					return registration;
+				}).then(() => engine.installServiceWorker()),
+				// For some reason, `getRegistration()` can stall
+				new Promise((resolve) => {
+					setTimeout(() => resolve(), 2000);
+				}),
+			]).then(() => {
+				// Reload if there was no error.
+				window.location.reload();
+			}).catch((err) => {
+				console.error('Error while registering service worker:', err);
+			});
+		} else {
+			// Display the message as usual
+			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
+			displayFailureNotice(missingMsg + missing.join('\n'));
+		}
+	} else {
+		setStatusMode('progress');
+		engine.startGame({
+			'onProgress': function (current, total) {
+				if (current > 0 && total > 0) {
+					statusProgress.value = current;
+					statusProgress.max = total;
+				} else {
+					statusProgress.removeAttribute('value');
+					statusProgress.removeAttribute('max');
+				}
+			},
+		}).then(() => {
+			setStatusMode('hidden');
+		}, displayFailureNotice);
+	}
+}());
+// TRUCO: edicion de texto con un <input> HTML real (iOS solo abre el teclado con focus() dentro de un gesto nativo).
+(function () {
+	const ov = document.getElementById('tx-backdrop');  // fondo a pantalla completa que absorbe los toques
+	const panel = document.getElementById('tx-overlay');
+	const inp = document.getElementById('tx-input');
+	const lbl = document.getElementById('tx-label');
+	let cb = null;
+	let openedAt = 0;
+	['touchstart', 'touchend', 'mousedown', 'mouseup', 'pointerdown', 'pointerup', 'click', 'keydown', 'keyup', 'keypress'].forEach((n) => {
+		ov.addEventListener(n, (e) => e.stopPropagation());
+	});
+	function close(ok) {
+		if (!cb) { return; }
+		const f = cb;
+		cb = null;
+		ov.style.display = 'none';
+		panel.classList.remove('needtap');
+		inp.blur();
+		try { f(ok, inp.value); } catch (e) { console.error(e); }
+		const c = document.getElementById('canvas');
+		if (c) { c.focus(); }
+	}
+	// tocar el fondo (fuera del panel) cancela
+	ov.addEventListener('click', (e) => { if (e.target === ov && Date.now() - openedAt > 500) { close(false); } });
+	['touchmove', 'wheel'].forEach((n) => ov.addEventListener(n, (e) => { if (e.target === ov) { e.preventDefault(); } }, { passive: false }));
+	['focus', 'pointerdown', 'touchstart', 'mousedown'].forEach((n) => inp.addEventListener(n, () => panel.classList.remove('needtap')));
+	// doble tap / toque fantasma justo al abrir: no debe cerrar el overlay
+	document.getElementById('tx-ok').addEventListener('click', () => { if (Date.now() - openedAt > 500) { close(true); } });
+	document.getElementById('tx-cancel').addEventListener('click', () => { if (Date.now() - openedAt > 500) { close(false); } });
+	inp.addEventListener('keydown', (e) => {
+		if (e.key === 'Enter') { e.preventDefault(); close(true); }
+		else if (e.key === 'Escape') { e.preventDefault(); close(false); }
+	});
+	// Armado: GDScript avisa en el PRESS (llega un frame tarde, ya fuera del gesto); abrimos en el SOLTAR nativo,
+	// donde iOS si permite focus() y abre el teclado. Un solo <input> (el del overlay), idempotente.
+	let pending = null;
+	let down = false;
+	let lastTouch = 0;
+	let lastUpTouch = 0;
+	function openNow(p, needTap) {
+		cb = p.callback;
+		openedAt = Date.now();
+		inp.value = p.value || '';
+		if (p.maxLen > 0) { inp.maxLength = p.maxLen; } else { inp.removeAttribute('maxlength'); }
+		inp.placeholder = p.placeholder || '';
+		lbl.textContent = p.label || p.placeholder || '';
+		ov.style.display = 'block';
+		panel.classList.remove('needtap');
+		try { inp.focus(); inp.select(); } catch (e) { /* iOS: lo abre el toque directo */ }
+		// focus() fuera de un gesto (iOS no abre el teclado): pedir un toque directo al campo
+		if (needTap || document.activeElement !== inp) { panel.classList.add('needtap'); }
+	}
+	function onDown(e) {
+		if (e.type.indexOf('touch') === 0) { lastTouch = Date.now(); }
+		else if (Date.now() - lastTouch < 800) { return; }  // mouse sintetico tras un touch
+		if (ov.contains(e.target)) { return; }
+		down = true;
+	}
+	function onUp(e) {
+		if (e.type.indexOf('touch') === 0) { lastTouch = Date.now(); }
+		else if (Date.now() - lastTouch < 800) { return; }
+		if (ov.contains(e.target)) { return; }
+		down = false;
+		if (e.type.indexOf('touch') === 0) { lastUpTouch = Date.now(); }
+		const p = pending;
+		pending = null;
+		if (p && Date.now() - p.t < 5000 && !cb && Date.now() - openedAt >= 400) { openNow(p, false); }
+	}
+	['touchstart', 'mousedown'].forEach((n) => document.addEventListener(n, onDown, true));
+	['touchend', 'touchcancel', 'mouseup'].forEach((n) => document.addEventListener(n, onUp, true));
+	window.trucoTextInput = function (value, maxLen, placeholder, label, callback) {
+		if (cb || Date.now() - openedAt < 400) { return; }  // ya abierto / toque fantasma del mismo gesto
+		const p = { value: value, maxLen: maxLen, placeholder: placeholder, label: label, callback: callback, t: Date.now() };
+		if (down) { pending = p; } else { openNow(p, Date.now() - lastUpTouch < 150); }  // dedo aun apoyado: esperar al soltar; si ya soltó, abrir ya
+	};
+}());
+		</script>
+	</body>
+</html>
+
+
