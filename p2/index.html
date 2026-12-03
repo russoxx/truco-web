@@ -132,7 +132,6 @@ body {
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
-<link rel="manifest" href="index.manifest.json">
 
 	</head>
 	<body>
@@ -171,6 +170,12 @@ body {
 // TRUCO: tools/build_web.sh reemplaza el valor segun NetConfig.WEB_ANDROID_A_PLAY (no editar a mano el index.html generado).
 // Corre ANTES de cargar el motor: en un navegador Android con el flag en true no se baja el wasm (17 MB).
 window.TRUCO_ANDROID_A_PLAY = false;
+// TRUCO: la web NO se instala como app (CEO 2026-12-03: que jueguen en el navegador). Si quedo un service worker
+// de versiones anteriores (PWA), se lo da de baja y se borran sus caches para que nadie quede con una version vieja.
+if ('serviceWorker' in navigator) {
+	try { navigator.serviceWorker.getRegistrations().then((rs) => rs.forEach((r) => r.unregister())).catch(() => {}); } catch (e) { /* sin SW */ }
+}
+if (window.caches && caches.keys) { caches.keys().then((ks) => ks.forEach((k) => caches.delete(k))).catch(() => {}); }
 window.TRUCO_ANDROID_REDIRECT = window.TRUCO_ANDROID_A_PLAY === true && /Android/i.test(navigator.userAgent || '');
 if (window.TRUCO_ANDROID_REDIRECT) {
 	document.getElementById('android-app').style.display = 'flex';
@@ -180,7 +185,7 @@ if (window.TRUCO_ANDROID_REDIRECT) {
 		</script>
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":14077812,"index.wasm":37686550},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":14078292,"index.wasm":37686550},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = window.TRUCO_ANDROID_REDIRECT ? null : new Engine(GODOT_CONFIG);
 
