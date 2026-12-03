@@ -1,0 +1,136 @@
+{
+  "_ayuda": "Para sumar un juego: copiá un bloque de 'juegos', cambiá los datos y listo. estado = web | play | proximamente. Con estado play alcanza con 'play' (package id): el link de Google Play se arma solo. imagen: null muestra el espacio 'Muy pronto'. casa:true = aparece en los anuncios de la casa.",
+  "juegos": [
+    {
+      "id": "truco-web",
+      "nombre": "Truco",
+      "sub": "Uruguayo y argentino, en el navegador",
+      "estado": "web",
+      "descripcion": "Truco uruguayo y argentino sin instalar nada. Jugá contra la máquina, en parejas con señas, tres contra tres con pica-pica o con tus amigos: armá una sala y pasales el link. Dibujado como un grabado sobre paño verde.",
+      "corta": "Truco uruguayo y argentino, gratis en el navegador.",
+      "etiquetas": [
+        "Cartas",
+        "Navegador",
+        "Con amigos"
+      ],
+      "imagen": "/assets/img/truco-web.webp",
+      "imagenAlt": "Pantalla de título del Truco: cartas españolas sobre paño verde",
+      "icono": "/assets/img/icono-truco.webp",
+      "video": {
+        "src": "/assets/vid/truco.mp4",
+        "poster": "/assets/img/poster-truco.webp",
+        "vertical": true
+      },
+      "url": "/p2/",
+      "botonTexto": "Jugá ahora en el navegador",
+      "casa": false
+    },
+    {
+      "id": "spinhop",
+      "nombre": "Spinhop",
+      "sub": "Tirachinas neón",
+      "estado": "play",
+      "play": "com.russoxx.spinhop",
+      "descripcion": "Plataformas con tirachinas y física: arrastrá hacia atrás, mirá la trayectoria con sus rebotes, soltá y trepá la Torre Neón para encontrar a Rulo. 42 niveles difíciles pero justos, con un solo dedo.",
+      "corta": "Arrastrá, soltá y trepá la Torre Neón. 42 niveles.",
+      "etiquetas": [
+        "Plataformas",
+        "Física",
+        "Android"
+      ],
+      "imagen": "/assets/img/spinhop.webp",
+      "imagenAlt": "Spinhop: una bola neón saltando entre plataformas en la Torre Neón",
+      "icono": "/assets/img/icono-spinhop.webp",
+      "video": {
+        "src": "/assets/vid/spinhop.mp4",
+        "poster": "/assets/img/poster-spinhop.webp",
+        "vertical": true
+      },
+      "botonTexto": "Conseguilo en Google Play",
+      "casa": true
+    },
+    {
+      "id": "oinkbow",
+      "nombre": "Oinkbow",
+      "sub": "Los tres cerditos",
+      "estado": "play",
+      "play": "com.russoxx.arquero",
+      "descripcion": "Arco y flecha contra lobos colgados de globos. Subí al ascensor del acantilado, apuntá y reventá los globos antes de que aterricen para defender las casas de los tres cerditos. 8 mundos, 40 niveles y un jefe por mundo; los mundos 1 y 2 se juegan sin pagar.",
+      "corta": "Arco y flecha contra lobos en globo. 8 mundos.",
+      "etiquetas": [
+        "Arcade",
+        "Arco y flecha",
+        "Android"
+      ],
+      "imagen": "/assets/img/oinkbow.webp",
+      "imagenAlt": "Oinkbow: el cerdito arquero en su ascensor frente a las casas, con lobos en globo",
+      "icono": "/assets/img/icono-oinkbow.webp",
+      "video": {
+        "src": "/assets/vid/oinkbow.mp4",
+        "poster": "/assets/img/poster-oinkbow.webp",
+        "vertical": false
+      },
+      "botonTexto": "Conseguilo en Google Play",
+      "casa": true
+    },
+    {
+      "id": "sobremesa",
+      "nombre": "Sobremesa",
+      "sub": "La Fonda de Hamelín",
+      "estado": "proximamente",
+      "descripcion": "Un juego de restaurante tierno, en voxel, en una calle de barrio. Decorá el local mueble por mueble, armá tu equipo, aprendé recetas y atendé a los vecinos con el dedo. Cultivá tu huerta y prepará el restaurante para el Gran Premio del Barrio.",
+      "corta": "Restaurante tierno en voxel. Muy pronto.",
+      "etiquetas": [
+        "Restaurante",
+        "Voxel",
+        "Android"
+      ],
+      "imagen": "/assets/img/sobremesa.webp",
+      "imagenAlt": "Sobremesa: el salón de un restaurante en voxel, con mesas a cuadros",
+      "icono": "/assets/img/icono-sobremesa.webp",
+      "video": {
+        "src": "/assets/vid/sobremesa.mp4",
+        "poster": "/assets/img/poster-sobremesa.webp",
+        "vertical": true
+      },
+      "casa": true
+    },
+    {
+      "id": "truco-android",
+      "nombre": "Truco para Android",
+      "sub": "Todo el truco en tu celular",
+      "estado": "proximamente",
+      "descripcion": "La app con todo: partidas contra la máquina, parejas con señas, tres contra tres con pica-pica, torneo de 8 parejas, anotador para tus cartas reales y mesas con amigos en la misma wifi u online.",
+      "corta": "La app del Truco, con anotador y torneo. Muy pronto.",
+      "etiquetas": [
+        "Cartas",
+        "Android"
+      ],
+      "imagen": "/assets/img/truco-android.webp",
+      "imagenAlt": "Capturas de Truco para Android: señas, tres contra tres y torneo",
+      "icono": "/assets/img/icono-truco.webp",
+      "casa": true
+    },
+    {
+      "id": "chacrita",
+      "nombre": "Chacrita",
+      "sub": "Una granja que crece sola",
+      "estado": "proximamente",
+      "descripcion": "Una granja tranquila en pixel art 3D que sigue creciendo mientras vos hacés tu día. Sembrá, cosechá, criá animales y, cuando necesites concentrarte, usá el modo Focus: un pomodoro con la granja de compañía.",
+      "corta": "Granja en pixel art 3D, con pomodoro. Muy pronto.",
+      "etiquetas": [
+        "Granja",
+        "Pixel art 3D",
+        "Relax",
+        "Android"
+      ],
+      "imagen": null,
+      "placeholder": {
+        "titulo": "Muy pronto",
+        "texto": "Estamos preparando las primeras imágenes.",
+        "icono": "🌱"
+      },
+      "casa": false
+    }
+  ]
+}

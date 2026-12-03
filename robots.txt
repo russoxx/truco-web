@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /p2/
+
+Sitemap: https://trucouyar.com/sitemap.xml

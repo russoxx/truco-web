@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es-UY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comentarios y sugerencias · Truco por russoxx</title>
+<meta name="description" content="Mandanos un error, una idea o un comentario sobre el Truco y los juegos de russoxx.">
+<link rel="canonical" href="https://trucouyar.com/comentarios/">
+<meta name="theme-color" content="#0f3f2d">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Truco · russoxx">
+<meta property="og:locale" content="es_UY">
+<meta property="og:title" content="Comentarios y sugerencias · Truco por russoxx">
+<meta property="og:description" content="Mandanos un error, una idea o un comentario sobre el Truco y los juegos de russoxx.">
+<meta property="og:url" content="https://trucouyar.com/comentarios/">
+<meta property="og:image" content="https://trucouyar.com/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/display.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/tema.js"></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cab"><div class="wrap">
+<a class="marca" href="/" aria-label="Truco, inicio"><img src="/assets/img/icono-truco.webp" alt="" width="40" height="40"><span><b>Truco</b><small>por russoxx</small></span></a>
+<nav class="nav" aria-label="Principal"><a href="/" class="jugar">Jugar</a><a href="/reglas/">Cómo se juega</a><a href="/juegos/">Nuestros juegos</a><a href="/comentarios/" aria-current="page">Comentarios</a></nav>
+<button class="tema" id="tema" type="button" aria-label="Cambiar tema" aria-pressed="false">&#9790;</button>
+</div></header>
+<main id="contenido">
+
+<div class="wrap pagina">
+<div class="texto">
+<header class="pagina-tit">
+<p class="kicker">Comentarios</p>
+<h1>Contanos qué te pareció</h1>
+<p class="lead">¿Un error, una idea, algo que no se entiende? Escribinos. Lo lee una persona y nos ayuda a mejorar el juego.</p>
+</header>
+<form id="form-comentarios" class="form panel" novalidate autocomplete="off">
+<fieldset class="campo">
+<legend>¿De qué se trata?</legend>
+<div class="opciones">
+<label><input type="radio" name="tipo" value="Error" required><span>Un error</span></label>
+<label><input type="radio" name="tipo" value="Idea"><span>Una idea</span></label>
+<label><input type="radio" name="tipo" value="Otro"><span>Otro</span></label>
+</div>
+</fieldset>
+<div class="campo">
+<label for="texto">Tu mensaje</label>
+<textarea id="texto" name="texto" maxlength="1000" required aria-describedby="contador"></textarea>
+<div class="contador" id="contador" aria-live="polite">0 / 1000</div>
+</div>
+<div class="campo">
+<label for="mail">Tu mail <span style="font-weight:400">(opcional)</span></label>
+<input id="mail" name="mail" type="email" inputmode="email" autocomplete="email" aria-describedby="mail-ayuda">
+<p class="ayuda" id="mail-ayuda">Dejalo solo si querés que te respondamos. Lo usamos únicamente para eso.</p>
+</div>
+<div class="hp" aria-hidden="true"><label>No completar este campo<input type="text" name="web" tabindex="-1" autocomplete="off"></label></div>
+<button class="btn" type="submit" id="enviar">Enviar</button>
+<div class="msg ok" id="msg-ok" role="status" tabindex="-1" hidden></div>
+<div class="msg err" id="msg-err" role="alert" tabindex="-1" hidden></div>
+<p class="ayuda">Junto con el mensaje mandamos la página desde la que escribís y el navegador que usás, para poder reproducir los errores. Más detalles en la <a href="/privacidad/">política de privacidad</a>.</p>
+</form>
+</div>
+</div>
+
+</main>
+<footer class="pie"><div class="wrap">
+<p class="firma">Hecho por russoxx &mdash; Uruguay</p>
+<nav aria-label="Pie"><a href="/privacidad/">Privacidad</a><a href="/comentarios/">Comentarios</a><a href="/reglas/">Cómo se juega</a><a href="/juegos/">Nuestros juegos</a><button type="button" class="link" data-solo-ads hidden onclick="window.abrirCookies&amp;&amp;window.abrirCookies()">Cookies</button></nav>
+<p class="beta">Truco web está en BETA: si algo no anda, contanos en <a href="/comentarios/">Comentarios</a>.</p>
+</div></footer>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/ads.js" defer></script>
+<script src="/assets/js/comentarios.js" defer></script>
+</body>
+</html>

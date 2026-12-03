@@ -123,6 +123,13 @@ body {
 	width: 100%; box-sizing: border-box; font-size: 20px; padding: 12px 14px; border-radius: 12px;
 	border: 3px solid #e8a33d; background: #3a2616; color: #f3e6c4; outline: none; -webkit-appearance: none;
 }
+#tx-area {
+	display: none; width: 100%; box-sizing: border-box; font-size: 18px; padding: 12px 14px; border-radius: 12px; height: 34vh; min-height: 120px;
+	border: 3px solid #e8a33d; background: #3a2616; color: #f3e6c4; outline: none; -webkit-appearance: none; resize: none; font-family: inherit;
+}
+#tx-overlay.multi #tx-input { display: none; }
+#tx-overlay.multi #tx-area { display: block; }
+#tx-overlay.needtap #tx-area { animation: txpulse 0.9s ease-in-out infinite; }
 #tx-btns { display: flex; gap: 10px; margin-top: 10px; }
 #tx-btns button {
 	flex: 1; font-size: 18px; padding: 12px; border-radius: 12px; border: 2px solid #f3e6c4;
@@ -144,6 +151,7 @@ body {
 				<label id="tx-label" for="tx-input"></label>
 				<div id="tx-wrap">
 					<input id="tx-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
+					<textarea id="tx-area" autocomplete="off" autocorrect="on" autocapitalize="sentences" spellcheck="true" enterkeyhint="enter"></textarea>
 					<div id="tx-hint">Tocá para escribir</div>
 				</div>
 				<div id="tx-btns"><button id="tx-cancel" type="button">Cancelar</button><button id="tx-ok" type="button">Listo</button></div>
@@ -185,7 +193,7 @@ if (window.TRUCO_ANDROID_REDIRECT) {
 		</script>
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":14078292,"index.wasm":37686550},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":14095396,"index.wasm":37686550},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = window.TRUCO_ANDROID_REDIRECT ? null : new Engine(GODOT_CONFIG);
 
@@ -299,7 +307,9 @@ const engine = window.TRUCO_ANDROID_REDIRECT ? null : new Engine(GODOT_CONFIG);
 (function () {
 	const ov = document.getElementById('tx-backdrop');  // fondo a pantalla completa que absorbe los toques
 	const panel = document.getElementById('tx-overlay');
-	const inp = document.getElementById('tx-input');
+	const inp1 = document.getElementById('tx-input');
+	const area = document.getElementById('tx-area');
+	let inp = inp1;  // el campo activo: <input> (una linea) o <textarea> (texto largo)
 	const lbl = document.getElementById('tx-label');
 	let cb = null;
 	let openedAt = 0;
@@ -320,12 +330,16 @@ const engine = window.TRUCO_ANDROID_REDIRECT ? null : new Engine(GODOT_CONFIG);
 	// tocar el fondo (fuera del panel) cancela
 	ov.addEventListener('click', (e) => { if (e.target === ov && Date.now() - openedAt > 500) { close(false); } });
 	['touchmove', 'wheel'].forEach((n) => ov.addEventListener(n, (e) => { if (e.target === ov) { e.preventDefault(); } }, { passive: false }));
-	['focus', 'pointerdown', 'touchstart', 'mousedown'].forEach((n) => inp.addEventListener(n, () => panel.classList.remove('needtap')));
+	[inp1, area].forEach((el) => ['focus', 'pointerdown', 'touchstart', 'mousedown'].forEach((n) => el.addEventListener(n, () => panel.classList.remove('needtap'))));
 	// doble tap / toque fantasma justo al abrir: no debe cerrar el overlay
 	document.getElementById('tx-ok').addEventListener('click', () => { if (Date.now() - openedAt > 500) { close(true); } });
 	document.getElementById('tx-cancel').addEventListener('click', () => { if (Date.now() - openedAt > 500) { close(false); } });
-	inp.addEventListener('keydown', (e) => {
+	inp1.addEventListener('keydown', (e) => {
 		if (e.key === 'Enter') { e.preventDefault(); close(true); }
+		else if (e.key === 'Escape') { e.preventDefault(); close(false); }
+	});
+	area.addEventListener('keydown', (e) => {  // texto largo: Enter es salto de linea; Ctrl/Cmd+Enter confirma
+		if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); close(true); }
 		else if (e.key === 'Escape') { e.preventDefault(); close(false); }
 	});
 	// Armado: GDScript avisa en el PRESS (llega un frame tarde, ya fuera del gesto); abrimos en el SOLTAR nativo,
@@ -337,6 +351,8 @@ const engine = window.TRUCO_ANDROID_REDIRECT ? null : new Engine(GODOT_CONFIG);
 	function openNow(p, needTap) {
 		cb = p.callback;
 		openedAt = Date.now();
+		inp = p.multi ? area : inp1;
+		panel.classList.toggle('multi', !!p.multi);
 		inp.value = p.value || '';
 		if (p.maxLen > 0) { inp.maxLength = p.maxLen; } else { inp.removeAttribute('maxlength'); }
 		inp.placeholder = p.placeholder || '';
@@ -365,9 +381,9 @@ const engine = window.TRUCO_ANDROID_REDIRECT ? null : new Engine(GODOT_CONFIG);
 	}
 	['touchstart', 'mousedown'].forEach((n) => document.addEventListener(n, onDown, true));
 	['touchend', 'touchcancel', 'mouseup'].forEach((n) => document.addEventListener(n, onUp, true));
-	window.trucoTextInput = function (value, maxLen, placeholder, label, callback) {
+	window.trucoTextInput = function (value, maxLen, placeholder, label, callback, multi) {
 		if (cb || Date.now() - openedAt < 400) { return; }  // ya abierto / toque fantasma del mismo gesto
-		const p = { value: value, maxLen: maxLen, placeholder: placeholder, label: label, callback: callback, t: Date.now() };
+		const p = { value: value, maxLen: maxLen, placeholder: placeholder, label: label, callback: callback, multi: !!multi, t: Date.now() };
 		if (down) { pending = p; } else { openNow(p, Date.now() - lastUpTouch < 150); }  // dedo aun apoyado: esperar al soltar; si ya soltó, abrir ya
 	};
 }());
