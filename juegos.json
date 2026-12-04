@@ -17,7 +17,7 @@
       "imagenAlt": "Pantalla de título del Truco: cartas españolas sobre paño verde",
       "icono": "/assets/img/icono-truco.webp",
       "video": {
-        "src": "/assets/vid/truco.mp4",
+        "src": "/assets/vid/truco.mp4?v=2",
         "poster": "/assets/img/poster-truco.webp",
         "vertical": true
       },
@@ -42,7 +42,7 @@
       "imagenAlt": "Spinhop: una bola neón saltando entre plataformas en la Torre Neón",
       "icono": "/assets/img/icono-spinhop.webp",
       "video": {
-        "src": "/assets/vid/spinhop.mp4",
+        "src": "/assets/vid/spinhop.mp4?v=2",
         "poster": "/assets/img/poster-spinhop.webp",
         "vertical": true
       },
@@ -66,7 +66,7 @@
       "imagenAlt": "Oinkbow: el cerdito arquero en su ascensor frente a las casas, con lobos en globo",
       "icono": "/assets/img/icono-oinkbow.webp",
       "video": {
-        "src": "/assets/vid/oinkbow.mp4",
+        "src": "/assets/vid/oinkbow.mp4?v=2",
         "poster": "/assets/img/poster-oinkbow.webp",
         "vertical": false
       },
@@ -89,7 +89,7 @@
       "imagenAlt": "Sobremesa: el salón de un restaurante en voxel, con mesas a cuadros",
       "icono": "/assets/img/icono-sobremesa.webp",
       "video": {
-        "src": "/assets/vid/sobremesa.mp4",
+        "src": "/assets/vid/sobremesa.mp4?v=2",
         "poster": "/assets/img/poster-sobremesa.webp",
         "vertical": true
       },
@@ -128,7 +128,7 @@
       "imagenAlt": "Chacrita: la granja en pixel art 3D, las vacas junto al establo y el modo Focus con el reloj pomodoro",
       "icono": "/assets/img/icono-chacrita.webp",
       "video": {
-        "src": "/assets/vid/chacrita.mp4",
+        "src": "/assets/vid/chacrita.mp4?v=2",
         "poster": "/assets/img/poster-chacrita.webp",
         "vertical": true
       },
