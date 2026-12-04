@@ -17,10 +17,18 @@
     ifr.addEventListener("load", function () {
       var c = pantalla.querySelector(".cargando"); if (c) c.remove();
       enfocar();
+      /* contador: la primera vez que la persona toca el juego (mismo origen: se escucha dentro del iframe) */
+      try {
+        var w = ifr.contentWindow, toque = function () { w.removeEventListener("pointerdown", toque, true); w.removeEventListener("keydown", toque, true); if (window.medir) window.medir("truco-web", "jugar", "inicio"); };
+        w.addEventListener("pointerdown", toque, true); w.addEventListener("keydown", toque, true);
+      } catch (e) {}
     });
     pantalla.appendChild(ifr);
   }
   function iniciar() { if (mq.matches) crear(); }
+  /* celular: tocar "Jugar ahora" (abre /p2/) */
+  var jugar = document.getElementById("jugar");
+  if (jugar) jugar.addEventListener("click", function () { if (window.medir) window.medir("truco-web", "jugar", "inicio"); });
   if (document.readyState === "complete") iniciar(); else window.addEventListener("load", iniciar);
   if (mq.addEventListener) mq.addEventListener("change", iniciar);
   /* clic en el marco (fuera del iframe) devuelve el foco al juego */

@@ -23,6 +23,7 @@
     if (j.estado === "play") { a.target = "_blank"; a.rel = "noopener"; }
     a.hidden = true;
     a.setAttribute("aria-label", j.nombre + ": " + j.corta);
+    a.addEventListener("click", function () { if (window.medir) window.medir(j.id, j.estado === "play" ? "play" : j.estado === "web" ? "jugar" : "conocer", "anuncio"); });
     a.innerHTML =
       (j.imagen ? '<img class="c-foto" src="' + esc(j.imagen) + '" alt="" loading="lazy" decoding="async" width="960" height="469">' : '<span class="c-foto" style="background:#1b5a40"></span>') +
       '<div class="c-cuerpo">' +

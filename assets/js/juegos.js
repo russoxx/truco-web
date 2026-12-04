@@ -4,10 +4,16 @@
   if (!cont) return;
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function sello(j) { return j.estado === "proximamente" ? ["Próximamente", " pronto"] : j.estado === "play" ? ["En Google Play", ""] : ["Jugá ya", ""]; }
+  /* "Me interesa": contador anonimo (sin mail). Se recuerda en este navegador para no mostrar el boton de nuevo. */
+  function yaInteresa(id) { try { return localStorage.getItem("interes_" + id) === "1"; } catch (e) { return false; } }
   function boton(j) {
-    if (j.estado === "play") return '<a class="btn" href="https://play.google.com/store/apps/details?id=' + encodeURIComponent(j.play) + '" target="_blank" rel="noopener">' + esc(j.botonTexto || "Conseguilo en Google Play") + "</a>";
-    if (j.estado === "web") return '<a class="btn" href="' + esc(j.url || "/p2/") + '">' + esc(j.botonTexto || "Jugar") + "</a>";
-    return '<span class="btn sec" aria-disabled="true">Próximamente</span>';
+    var play = "https://play.google.com/store/apps/details?id=" + encodeURIComponent(j.play || "");
+    if (j.estado === "play") return '<a class="btn" data-m="play" href="' + play + '" target="_blank" rel="noopener">' + esc(j.botonTexto || "Conseguilo en Google Play") + "</a>";
+    if (j.estado === "web") return '<a class="btn" data-m="jugar" href="' + esc(j.url || "/p2/") + '">' + esc(j.botonTexto || "Jugar") + "</a>";
+    /* preinscripcion de Google Play activa: Google le avisa cuando sale (nosotros no guardamos nada) */
+    if (j.preregistro && j.play) return '<a class="btn" data-m="avisar" href="' + play + '" target="_blank" rel="noopener">Avisame cuando salga</a>';
+    if (yaInteresa(j.id)) return '<span class="btn sec" aria-disabled="true">¡Gracias! Lo anotamos</span>';
+    return '<button type="button" class="btn" data-interes="1">Me interesa</button>';
   }
   function medio(j) {
     var s = sello(j), h = "";
@@ -37,6 +43,21 @@
     var lista = d.juegos || [];
     lista.forEach(function (j) { cont.appendChild(tarjeta(j)); });
     cont.setAttribute("aria-busy", "false");
+    var medir = window.medir || function () {};
+    cont.addEventListener("click", function (ev) {
+      var a = ev.target.closest && ev.target.closest("a[data-m]");
+      if (a) { var art = a.closest(".juego"); if (art) medir(art.id, a.getAttribute("data-m"), "juegos"); }
+      var bi = ev.target.closest && ev.target.closest("button[data-interes]");
+      if (bi) {
+        var ai = bi.closest(".juego"); if (!ai) return;
+        medir(ai.id, "avisar", "juegos");
+        try { localStorage.setItem("interes_" + ai.id, "1"); } catch (e) {}
+        var ok = document.createElement("span");
+        ok.className = "btn sec"; ok.setAttribute("aria-disabled", "true"); ok.setAttribute("role", "status");
+        ok.textContent = "¡Gracias! Lo anotamos";
+        bi.replaceWith(ok);
+      }
+    });
     cont.addEventListener("click", function (ev) {
       var b = ev.target.closest && ev.target.closest(".ver-video");
       if (!b) return;
@@ -50,6 +71,11 @@
       v.setAttribute("playsinline", ""); v.poster = j.video.poster || ""; v.src = j.video.src;
       v.setAttribute("aria-label", "Video de " + j.nombre);
       m.appendChild(v);
+      medir(j.id, "video", "juegos");
+      var fin = false;
+      v.addEventListener("timeupdate", function () {
+        if (!fin && v.duration > 0 && v.currentTime / v.duration >= 0.85) { fin = true; medir(j.id, "video_fin", "juegos"); }
+      });
       v.play().catch(function () {});
       v.focus();
     });

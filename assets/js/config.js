@@ -14,5 +14,7 @@ window.SITIO = {
     "contenido-300": ""
   },
   /* Comentarios: endpoint del relay */
-  comentariosUrl: "https://truco-relay.pixel-office.workers.dev/api/comentario"
+  comentariosUrl: "https://truco-relay.pixel-office.workers.dev/api/comentario",
+  /* Contadores anonimos (video, Play, Avisame, Jugar). Vacio = no se mide nada. */
+  metricasUrl: "https://truco-relay.pixel-office.workers.dev/api/evento"
 };
