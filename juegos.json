@@ -71,7 +71,8 @@
         "vertical": false
       },
       "botonTexto": "Conseguilo en Google Play",
-      "casa": true
+      "casa": true,
+      "playPendiente": true
     },
     {
       "id": "chacrita",

@@ -3,11 +3,13 @@
   var cont = document.getElementById("lista-juegos");
   if (!cont) return;
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function sello(j) { return j.estado === "proximamente" ? ["Próximamente", " pronto"] : j.estado === "play" ? ["En Google Play", ""] : ["Jugá ya", ""]; }
+  /* playPendiente: ya tiene ficha pero todavia no se puede bajar (Play en revision): boton deshabilitado hasta que salga */
+  function sello(j) { if (j.playPendiente) return ["Muy pronto", " pronto"]; return j.estado === "proximamente" ? ["Próximamente", " pronto"] : j.estado === "play" ? ["En Google Play", ""] : ["Jugá ya", ""]; }
   /* "Me interesa": contador anonimo (sin mail). Se recuerda en este navegador para no mostrar el boton de nuevo. */
   function yaInteresa(id) { try { return localStorage.getItem("interes_" + id) === "1"; } catch (e) { return false; } }
   function boton(j) {
     var play = "https://play.google.com/store/apps/details?id=" + encodeURIComponent(j.play || "");
+    if (j.estado === "play" && j.playPendiente) return '<span class="btn sec" aria-disabled="true">Muy pronto en Google Play</span>';
     if (j.estado === "play") return '<a class="btn" data-m="play" href="' + play + '" target="_blank" rel="noopener">' + esc(j.botonTexto || "Conseguilo en Google Play") + "</a>";
     if (j.estado === "web") return '<a class="btn" data-m="jugar" href="' + esc(j.url || "/p2/") + '">' + esc(j.botonTexto || "Jugar") + "</a>";
     /* preinscripcion de Google Play activa: Google le avisa cuando sale (nosotros no guardamos nada) */

@@ -8,22 +8,22 @@
   if (!slots.length && !pub) return;
 
   function url(j) {
-    if (j.estado === "play") return "https://play.google.com/store/apps/details?id=" + encodeURIComponent(j.play);
+    if (j.estado === "play" && !j.playPendiente) return "https://play.google.com/store/apps/details?id=" + encodeURIComponent(j.play);
     if (j.estado === "web") return j.url || "/p2/";
     return "/juegos/#" + j.id;
   }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function btnTxt(j) { return j.estado === "play" ? "Ver en Google Play" : j.estado === "web" ? "Jugar" : "Conocelo"; }
-  function estTxt(j) { return j.estado === "proximamente" ? "Muy pronto" : j.estado === "play" ? "En Google Play" : "Jugá ya"; }
+  function btnTxt(j) { return j.playPendiente ? "Conocelo" : j.estado === "play" ? "Ver en Google Play" : j.estado === "web" ? "Jugar" : "Conocelo"; }
+  function estTxt(j) { return j.estado === "proximamente" || j.playPendiente ? "Muy pronto" : j.estado === "play" ? "En Google Play" : "Jugá ya"; }
 
   function casaCard(j) {
     var a = document.createElement("a");
     a.className = "casa";
     a.href = url(j);
-    if (j.estado === "play") { a.target = "_blank"; a.rel = "noopener"; }
+    if (j.estado === "play" && !j.playPendiente) { a.target = "_blank"; a.rel = "noopener"; }
     a.hidden = true;
     a.setAttribute("aria-label", j.nombre + ": " + j.corta);
-    a.addEventListener("click", function () { if (window.medir) window.medir(j.id, j.estado === "play" ? "play" : j.estado === "web" ? "jugar" : "conocer", "anuncio"); });
+    a.addEventListener("click", function () { if (window.medir) window.medir(j.id, j.estado === "play" && !j.playPendiente ? "play" : j.estado === "web" ? "jugar" : "conocer", "anuncio"); });
     a.innerHTML =
       (j.imagen ? '<img class="c-foto" src="' + esc(j.imagen) + '" alt="" loading="lazy" decoding="async" width="960" height="469">' : '<span class="c-foto" style="background:#1b5a40"></span>') +
       '<div class="c-cuerpo">' +
