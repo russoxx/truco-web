@@ -193,7 +193,7 @@ if (window.TRUCO_ANDROID_REDIRECT) {
 		</script>
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":14095396,"index.wasm":37686550},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":14096420,"index.wasm":37686550},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = window.TRUCO_ANDROID_REDIRECT ? null : new Engine(GODOT_CONFIG);
 
@@ -327,8 +327,9 @@ const engine = window.TRUCO_ANDROID_REDIRECT ? null : new Engine(GODOT_CONFIG);
 		const c = document.getElementById('canvas');
 		if (c) { c.focus(); }
 	}
-	// tocar el fondo (fuera del panel) cancela
-	ov.addEventListener('click', (e) => { if (e.target === ov && Date.now() - openedAt > 500) { close(false); } });
+	// tocar el fondo (fuera del panel): texto largo CONSERVA lo escrito (si no, el comentario se perdia en silencio y Enviar quedaba muerto);
+	// una linea (nombre, codigo, mail) cancela como siempre. "Cancelar" cancela en los dos.
+	ov.addEventListener('click', (e) => { if (e.target === ov && Date.now() - openedAt > 500) { close(inp === area); } });
 	['touchmove', 'wheel'].forEach((n) => ov.addEventListener(n, (e) => { if (e.target === ov) { e.preventDefault(); } }, { passive: false }));
 	[inp1, area].forEach((el) => ['focus', 'pointerdown', 'touchstart', 'mousedown'].forEach((n) => el.addEventListener(n, () => panel.classList.remove('needtap'))));
 	// doble tap / toque fantasma justo al abrir: no debe cerrar el overlay
