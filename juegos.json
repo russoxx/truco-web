@@ -42,8 +42,8 @@
       "imagenAlt": "Spinhop: una bola neón saltando entre plataformas en la Torre Neón",
       "icono": "/assets/img/icono-spinhop.webp",
       "video": {
-        "src": "/assets/vid/spinhop.mp4?v=2",
-        "poster": "/assets/img/poster-spinhop.webp",
+        "src": "/assets/vid/spinhop.mp4?v=3",
+        "poster": "/assets/img/poster-spinhop.webp?v=3",
         "vertical": true
       },
       "botonTexto": "Conseguilo en Google Play",
@@ -89,8 +89,8 @@
       "imagenAlt": "Sobremesa: el salón de un restaurante en voxel, con mesas a cuadros",
       "icono": "/assets/img/icono-sobremesa.webp",
       "video": {
-        "src": "/assets/vid/sobremesa.mp4?v=2",
-        "poster": "/assets/img/poster-sobremesa.webp",
+        "src": "/assets/vid/sobremesa.mp4?v=3",
+        "poster": "/assets/img/poster-sobremesa.webp?v=3",
         "vertical": true
       },
       "casa": true
