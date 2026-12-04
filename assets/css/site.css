@@ -186,10 +186,22 @@ main{display:block}
 .indice a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid var(--line);border-radius:999px;background:var(--paper);text-decoration:none;font:700 .92rem var(--serif);color:var(--ink)}
 .indice a:hover{border-color:var(--ink)}
 .tabla-wrap{overflow-x:auto;margin:0 0 1.2em;border:2px solid var(--line);border-radius:12px;background:var(--paper)}
-table{border-collapse:collapse;width:100%;min-width:480px;font-size:.98rem}
+table{border-collapse:collapse;width:100%;font-size:.98rem}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 th,td{padding:.55rem .8rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
 th{font:900 .85rem var(--display);letter-spacing:.04em;text-transform:uppercase;background:var(--paper-2)}
 tr:last-child td{border-bottom:0}
+@media (max-width:600px){
+  th,td{padding:.5rem .55rem;font-size:.92rem;overflow-wrap:break-word;hyphens:auto}
+  th{font-size:.75rem;letter-spacing:.02em}
+  /* la tabla de 3 columnas de texto largo pasa a tarjetas: tema arriba, cada variante con su etiqueta */
+  table.apilada thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  table.apilada tr{display:block;padding:.7rem .85rem;border-bottom:1px solid var(--line)}
+  table.apilada tr:last-child{border-bottom:0}
+  table.apilada td{display:block;padding:.15rem 0;border:0;font-size:.95rem}
+  table.apilada td:first-child{font:900 .85rem var(--display);letter-spacing:.04em;text-transform:uppercase;margin-bottom:.2rem}
+  table.apilada td[data-label]::before{content:attr(data-label) ": ";font-weight:700}
+}
 .nota{background:var(--paper-2);border-left:6px solid var(--gold);border-radius:8px;padding:.8rem 1rem;margin:1em 0}
 .cartas{display:flex;flex-wrap:wrap;gap:6px;margin:.4em 0 1em}
 .carta{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:48px;padding:4px 6px;border:2px solid var(--ink);border-radius:8px;background:#fbf4de;color:#2b1c10;font:900 .95rem/1.1 var(--display);box-shadow:0 2px 0 rgba(0,0,0,.25)}
