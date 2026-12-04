@@ -124,13 +124,15 @@
         "Relax",
         "Android"
       ],
-      "imagen": null,
-      "placeholder": {
-        "titulo": "Muy pronto",
-        "texto": "Estamos preparando las primeras imágenes.",
-        "icono": "🌱"
+      "imagen": "/assets/img/chacrita.webp",
+      "imagenAlt": "Chacrita: la granja en pixel art 3D, las vacas junto al establo y el modo Focus con el reloj pomodoro",
+      "icono": "/assets/img/icono-chacrita.webp",
+      "video": {
+        "src": "/assets/vid/chacrita.mp4",
+        "poster": "/assets/img/poster-chacrita.webp",
+        "vertical": true
       },
-      "casa": false
+      "casa": true
     }
   ]
 }
