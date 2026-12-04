@@ -174,7 +174,7 @@ main{display:block}
 .enlace-flecha::after{content:" \2192"}
 
 /* ---------- Páginas de texto ---------- */
-.pagina{padding:24px 0 36px}
+.pagina{padding-block:24px 36px}
 .pagina-tit{margin-bottom:20px}
 .texto{max-width:760px;margin-inline:auto}
 .texto h2{margin-top:1.6em;padding-top:.2em;border-top:3px double var(--line);scroll-margin-top:12px}
@@ -225,7 +225,7 @@ details > div{padding:0 1rem 1rem}
 .juego .medio.video-vertical>video,.juego .medio.video-vertical>img.poster{object-fit:contain;background:#0f1f18}
 .juego .sello{position:absolute;left:10px;top:10px;padding:.35rem .7rem;border-radius:999px;background:var(--gold);color:#2b1c10;font:900 .78rem/1 var(--display);letter-spacing:.05em;text-transform:uppercase;border:2px solid #2b1c10}
 .juego .sello.pronto{background:#f6ecd0}
-.juego .ver-video{position:absolute;right:10px;bottom:10px;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid #2b1c10;background:var(--paper);color:#2b1c10;font:900 .85rem var(--display);cursor:pointer;display:inline-flex;align-items:center;gap:.4em}
+.juego .ver-video{position:absolute;right:10px;bottom:10px;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid #2b1c10;background:#fbf4de;color:#2b1c10;box-shadow:0 2px 8px rgba(0,0,0,.45);font:900 .85rem var(--display);cursor:pointer;display:inline-flex;align-items:center;gap:.4em}
 .juego .cuerpo{display:flex;flex-direction:column;gap:.5rem;padding:16px 18px 20px;flex:1}
 .juego .cab-juego{display:flex;gap:12px;align-items:center}
 .juego .cab-juego img{width:52px;height:52px;border-radius:12px;box-shadow:0 0 0 2px var(--gold-d)}
