@@ -74,44 +74,6 @@
       "casa": true
     },
     {
-      "id": "sobremesa",
-      "nombre": "Sobremesa",
-      "sub": "La Fonda de Hamelín",
-      "estado": "proximamente",
-      "descripcion": "Un juego de restaurante tierno, en voxel, en una calle de barrio. Decorá el local mueble por mueble, armá tu equipo, aprendé recetas y atendé a los vecinos con el dedo. Cultivá tu huerta y prepará el restaurante para el Gran Premio del Barrio.",
-      "corta": "Restaurante tierno en voxel. Muy pronto.",
-      "etiquetas": [
-        "Restaurante",
-        "Voxel",
-        "Android"
-      ],
-      "imagen": "/assets/img/sobremesa.webp",
-      "imagenAlt": "Sobremesa: el salón de un restaurante en voxel, con mesas a cuadros",
-      "icono": "/assets/img/icono-sobremesa.webp",
-      "video": {
-        "src": "/assets/vid/sobremesa.mp4?v=3",
-        "poster": "/assets/img/poster-sobremesa.webp?v=3",
-        "vertical": true
-      },
-      "casa": true
-    },
-    {
-      "id": "truco-android",
-      "nombre": "Truco para Android",
-      "sub": "Todo el truco en tu celular",
-      "estado": "proximamente",
-      "descripcion": "La app con todo: partidas contra la máquina, parejas con señas, tres contra tres con pica-pica, torneo de 8 parejas, anotador para tus cartas reales y mesas con amigos en la misma wifi u online.",
-      "corta": "La app del Truco, con anotador y torneo. Muy pronto.",
-      "etiquetas": [
-        "Cartas",
-        "Android"
-      ],
-      "imagen": "/assets/img/truco-android.webp",
-      "imagenAlt": "Capturas de Truco para Android: señas, tres contra tres y torneo",
-      "icono": "/assets/img/icono-truco.webp",
-      "casa": true
-    },
-    {
       "id": "chacrita",
       "nombre": "Chacrita",
       "sub": "Una granja que crece sola",
@@ -133,6 +95,44 @@
         "vertical": true
       },
       "casa": true
+    },
+    {
+      "id": "sobremesa",
+      "nombre": "Sobremesa",
+      "sub": "La Fonda de Hamelín",
+      "estado": "proximamente",
+      "descripcion": "Un juego de restaurante tierno, en voxel, en una calle de barrio. Decorá el local mueble por mueble, armá tu equipo, aprendé recetas y atendé a los vecinos con el dedo. Cultivá tu huerta y prepará el restaurante para el Gran Premio del Barrio.",
+      "corta": "Restaurante tierno en voxel. Muy pronto.",
+      "etiquetas": [
+        "Restaurante",
+        "Voxel",
+        "Android"
+      ],
+      "imagen": "/assets/img/sobremesa.webp",
+      "imagenAlt": "Sobremesa: el salón de un restaurante en voxel, con mesas a cuadros",
+      "icono": "/assets/img/icono-sobremesa.webp",
+      "video": {
+        "src": "/assets/vid/sobremesa.mp4?v=3",
+        "poster": "/assets/img/poster-sobremesa.webp?v=3",
+        "vertical": true
+      },
+      "casa": false
+    },
+    {
+      "id": "truco-android",
+      "nombre": "Truco para Android",
+      "sub": "Todo el truco en tu celular",
+      "estado": "proximamente",
+      "descripcion": "La app con todo: partidas contra la máquina, parejas con señas, tres contra tres con pica-pica, torneo de 8 parejas, anotador para tus cartas reales y mesas con amigos en la misma wifi u online.",
+      "corta": "La app del Truco, con anotador y torneo. Muy pronto.",
+      "etiquetas": [
+        "Cartas",
+        "Android"
+      ],
+      "imagen": "/assets/img/truco-android.webp",
+      "imagenAlt": "Capturas de Truco para Android: señas, tres contra tres y torneo",
+      "icono": "/assets/img/icono-truco.webp",
+      "casa": false
     }
   ]
 }
