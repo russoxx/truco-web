@@ -111,10 +111,10 @@ p{margin:0 0 1em}
   .cel-barra{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 }
 @media (min-width:1100px){
-  .escena{grid-template-columns:160px auto 160px}
+  .escena:has(.col-ad){grid-template-columns:160px auto 160px}
   .col-ad{display:block;position:sticky;top:12px}
 }
-@media (min-width:1280px){.escena{grid-template-columns:300px auto 300px}}
+@media (min-width:1280px){.escena:has(.col-ad){grid-template-columns:300px auto 300px}}
 .cel-nota{font-size:.82rem;color:var(--ink-soft);text-align:center;max-width:30ch;margin:0}
 
 /* ---------- Anuncios: contenedores de tamaño fijo ---------- */
@@ -295,3 +295,14 @@ fieldset{border:0;margin:0;padding:0}
 .juego .medio{aspect-ratio:960/469}
 .juego .medio>video{object-fit:contain!important;background:#0f1f18}
 .texto .indice{padding:0}
+
+/* ---------- Guías ---------- */
+.carta.muestra{border-style:dashed;background:#e8dfc3;margin-right:10px}
+.glosario{margin:0 0 1.4em}
+.glosario dt{font:900 1.02rem/1.3 var(--display);margin-top:.9em;color:var(--ink)}
+.glosario dd{margin:.2em 0 0;padding-bottom:.7em;border-bottom:1px solid var(--line)}
+.var{display:inline-block;margin-left:.35em;padding:1px 7px;border:1.5px solid var(--line);border-radius:999px;font:900 .62rem/1.6 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);vertical-align:middle}
+.var.uy{border-color:var(--green-l);color:var(--link)}
+.var.ar{border-color:var(--red);color:var(--red)}
+.texto .rejilla{margin:1.2em 0}
+.texto code{overflow-wrap:anywhere}

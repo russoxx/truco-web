@@ -33,7 +33,7 @@ if (/[?&](sala|mesa)=/.test(location.search)) location.replace("/p2/" + location
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="cab"><div class="wrap">
 <a class="marca" href="/" aria-label="Truco, inicio"><img src="/assets/img/icono-truco.webp" alt="" width="40" height="40"><span><b>Truco</b><small>por russoxx</small></span></a>
-<nav class="nav" aria-label="Principal"><a href="/" aria-current="page">Jugar</a><a href="/reglas/">Cómo se juega</a><a href="/juegos/">Nuestros juegos</a><a href="/comentarios/">Comentarios</a></nav>
+<nav class="nav" aria-label="Principal"><a href="/" aria-current="page">Jugar</a><a href="/reglas/">Cómo se juega</a><a href="/guias/">Guías</a><a href="/juegos/">Nuestros juegos</a><a href="/comentarios/">Comentarios</a></nav>
 <button class="tema" id="tema" type="button" aria-label="Cambiar tema" aria-pressed="false">&#9790;</button>
 </div></header>
 <main id="contenido">
@@ -55,10 +55,6 @@ if (/[?&](sala|mesa)=/.test(location.search)) location.replace("/p2/" + location
 </a>
 
 <div class="escena" id="escena">
-<aside class="col-ad" aria-label="Publicidad">
-<div class="ad-w160"><div class="ad ad-side"><span class="ad-etq">Publicidad</span><div class="ad-slot" data-slot="lateral-izq-160" data-size="160x600"></div></div></div>
-<div class="ad-w300"><div class="ad ad-side"><span class="ad-etq">Publicidad</span><div class="ad-slot" data-slot="lateral-izq-300" data-size="300x600"></div></div></div>
-</aside>
 <section class="cel" aria-label="El juego">
 <div class="cel-marco" id="cel-marco">
 <div class="cel-pantalla" id="cel-pantalla" data-src="/p2/"><div class="cargando">Cargando la mesa…</div></div>
@@ -68,22 +64,22 @@ if (/[?&](sala|mesa)=/.test(location.search)) location.replace("/p2/" + location
 <a class="btn chico sec" href="/p2/" target="_blank" rel="noopener">Abrir en otra pestaña</a>
 </div>
 </section>
-<aside class="col-ad" aria-label="Publicidad">
-<div class="ad-w160"><div class="ad ad-side"><span class="ad-etq">Publicidad</span><div class="ad-slot" data-slot="lateral-der-160" data-size="160x600"></div></div></div>
-<div class="ad-w300"><div class="ad ad-side"><span class="ad-etq">Publicidad</span><div class="ad-slot" data-slot="lateral-der-300" data-size="300x600"></div></div></div>
-</aside>
 </div>
 </div>
 
-<div class="wrap"><div class="ad ad-in-728"><span class="ad-etq">Publicidad</span><div class="ad-slot" data-slot="contenido-728" data-size="728x90"></div></div><div class="ad ad-in-300"><span class="ad-etq">Publicidad</span><div class="ad-slot" data-slot="contenido-300" data-size="300x250"></div></div></div>
 
 <section class="seccion">
 <div class="wrap">
-<div class="rejilla c3">
+<div class="rejilla c2">
 <article class="ficha">
 <h3>Cómo se juega</h3>
 <p>Muestra, piezas, flor, envido y truco: las reglas del truco uruguayo explicadas fácil, con las diferencias con el argentino.</p>
 <p><a class="enlace-flecha" href="/reglas/">Leer las reglas</a></p>
+</article>
+<article class="ficha">
+<h3>Guías y estrategia</h3>
+<p>Las señas del uruguayo, cuándo cantar envido, cómo se cuenta la flor y un glosario con las palabras de la mesa.</p>
+<p><a class="enlace-flecha" href="/guias/">Ver las guías</a></p>
 </article>
 <article class="ficha">
 <h3>Invitá a tus amigos</h3>
@@ -114,7 +110,7 @@ if (/[?&](sala|mesa)=/.test(location.search)) location.replace("/p2/" + location
 </main>
 <footer class="pie"><div class="wrap">
 <p class="firma">Hecho por russoxx &mdash; Uruguay</p>
-<nav aria-label="Pie"><a href="/privacidad/">Privacidad</a><a href="/comentarios/">Comentarios</a><a href="/reglas/">Cómo se juega</a><a href="/juegos/">Nuestros juegos</a><button type="button" class="link" data-solo-ads hidden onclick="window.abrirCookies&amp;&amp;window.abrirCookies()">Cookies</button></nav>
+<nav aria-label="Pie"><a href="/privacidad/">Privacidad</a><a href="/comentarios/">Comentarios</a><a href="/reglas/">Cómo se juega</a><a href="/guias/">Guías</a><a href="/juegos/">Nuestros juegos</a><button type="button" class="link" data-solo-ads hidden onclick="window.abrirCookies&amp;&amp;window.abrirCookies()">Cookies</button></nav>
 <p class="beta">Truco web está en BETA: si algo no anda, contanos en <a href="/comentarios/">Comentarios</a>.</p>
 </div></footer>
 <script src="/assets/js/config.js"></script>
